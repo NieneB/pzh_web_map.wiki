@@ -1,0 +1,167 @@
+In deel 1 van Leaflet gaan we de basis voor een web kaart opzetten en een standaard achtergrond kaart toevoegen. 
+
+## De basis
+
+:arrow_forward: Open je teksteditor 
+
+:arrow_forward: Maak een leeg document aan om je HTML pagina van te maken. Kopieer deze code in je document:
+
+``` html
+<!doctype html>
+	<html>
+ 		<head>
+			<meta charset="utf-8">
+    		<title>basis HTML</title>  
+    	</head>
+ 		<body>
+     		<H1>voorbeeld</H1>
+ 		</body>
+	</html>
+```
+:arrow_forward: Sla het bestand op in `jouwWerkFolder` en noem het `index.html`.
+
+:arrow_forward: Verander de titel naar: "Mijn eerste web map"
+
+:arrow_forward: Plaats een `<div>` in de `<body>`.
+
+``` html
+<div id="map"></div>
+```
+
+De `<div>` is een soort frame waar de kaart gaat komen! Het frame bevat nu nog niks en is nog niks. We moeten het eerst dimensies geven om de inhoud te kunnen laten zien. We gaan de hoogte en breedte van het element aangeven in CSS, zodat de `<div>` straks zichtaar word. Later, gaan we de inhoud invullen met JavaScript. Om deze koppelingen te maken geven we een uniek **id** mee aan de `<div>` (hier "map") om er naar te kunnen verwijzen in zowel CSS als JavaScript. 
+
+:arrow_forward: Maak een new bestand aan en sla het op als `main.css` in `jouwWerkFolder`.
+
+Met CSS gaan we de stijl van ons `<div>` element definiëren. We refereren doormidden van de **id** met de `#map` selector en geven het een hoogte en breedte:
+
+:arrow_forward: Zet dit in je CSS bestand:
+
+``` css
+#map { 
+  height: 500px; 
+  width:100%;
+} 
+```
+
+:arrow_forward: Verander de grootte van de kaart als je wilt. 
+
+Om ons CSS bestand te gebruiken moeten we deze toevoegen aan ons HTML bestand. 
+
+
+``` html
+<link rel="stylesheet" href="main.css"/>
+``` Ga terug naar je index.html bestand en zet de volgende link naar je CSS bestand in de `<head>`.
+
+``` html
+<link rel="stylesheet" href="main.css"/>
+```
+
+Nu gaan we echt starten met de JavaScript library Leaflet! 
+
+
+
+:arrow_forward: Ga naar http://leafletjs.com/download.html
+
+:arrow_forward: scroll naar beneden en kopieer de meeste recente leaflet bibliotheek release links:
+
+``` html
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.3.4/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet@1.3.4/dist/leaflet.js"></script>
+```
+
+:arrow_forward: Plak de leaflet.css in de `<head>` van je HTML bestand.
+
+:arrow_forward: Plak de leaflet.js bibliotheek in de `<body>`. 
+
+> * Vaak zie je dit ook in de head staan. Het is sneller als je het juist zo ver mogelijk onderaan doet. 
+
+
+Als het goed is heb je nu dit:
+
+``` html
+<!doctype html>
+<html>
+  <head>
+    <title>Mijn eerste web map</title>  
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.3.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="main.css"/>
+  </head>
+  <body>
+    <H1>example</H1>
+    <div id="map"></div>
+    <script src="https://unpkg.com/leaflet@1.3.4/dist/leaflet.js"></script>
+  </body>
+</html>
+```
+
+De basis staat! 
+
+## De achtergrond kaart - Base Layer	
+
+Voor de echte kaart heb je een baselayer nodig. Dit is je ondergrond kaart. Deze is opgebouwd uit raster tegels ofwel allemaal kleine PNG plaatjes, dat laadt lekker snel. 
+
+:arrow_forward: Neem het volgende script over en plaats in de `<body>` van je HTML bestand.
+
+``` js
+<script>
+  //initialize the map         
+  var map = L.map('map').setView([52.18, 5.5308], 12);
+  
+  //Create baselayer - tegels         
+  var achtergrondkaart = L.tileLayer('http://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png',{
+    attribution: '<a href="http://openstreetmap.org">OpenStreetMap</a>contributors, <a href="http://creativecommons.org/licenses/by-sa/2.0/">CC-BY-SA</a>',
+    maxZoom: 19
+    }
+  );
+  
+  achtergrondkaart.addTo(map);
+</script>
+```
+
+Je hebt nu een kaart gemaakt! 
+
+:information_source:  `var map =  L.map("map")` is het initialiseren van een "map" variabele.
+
+:information_source: `setView()` is een manier voor het centreren van de map (latitude, longitude, zoom level). 
+
+:information_source:  De standaard projectie is in Google WebMercator EPSG:3857
+
+:information_source: Vervolgens voegden we een baselayer van tegels toe. `L.tileLayer('http://...')` haalt deze van internet. Deze komt bijvoorbeeld van OpenStreetMap. 
+
+:information_source: `achtergrondkaart.addTo()` is het commando om de laag echt toe te voegen aan de map
+
+
+:arrow_forward: Open het index.html bestand in je browser! 
+
+Zie je een kaart? Super! 
+
+
+> ###  :bangbang: zie je geen kaart? 
+> Open de debugger 
+>
+> * Klik met de rechter muisknop in het scherm van de browser en kies : `Inspect Element`
+> * Je kan ook F12 drukken. 
+> 
+> De debugger laat de inhoud van de web pagina zien. Maar ook logs en errors! 
+> Ga naar het tab blad, `Web Console` om te zien of er een error is die je een handig kan zijn om je web site de debuggen. 
+> 
+> Krijg je:
+> 
+> `ReferenceError: L is not defined`
+> 
+> Herstructureer je bestand! Zet de `leaflet.js script` boven je eigen script!
+
+
+## Aanpassen
+
+Oefen met verschillende tegels, coordinaten en zoom levels om een gevoel te krijgen wat deze parameters doen. 
+
+:arrow_forward: Zorg dat je de kaart mooi op de Provincie Zuid-Holland is gecentreerd en ingezoomd. 
+
+:arrow_forward: Wil je een specifieke plaats in het centrum. Zoek de coördinaten hier: [mapcoordinates.net](http://www.mapcoordinates.net/en)
+
+:arrow_forward: Er zijn heel veel verschillende achtergrondkaarten beschikbaar! Vervang de code binnen `L.tileLayer (... );` om verschillende kaarten uit te proberen. 
+
+Kijk eens op [Leaflet provider preview](https://leaflet-extras.github.io/leaflet-providers/preview/)  voor de verschillende kaarten die beschikbaar zijn.
+
+:arrow_right: Ga naar [[Leaflet deel 2]]
