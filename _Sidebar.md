@@ -10,10 +10,11 @@
 1. [[Leaflet deel 2]]
 1. [[Leaflet deel 3]]
 
+2. [[Hosting op Github]]
+
 ## **Voor als je het nodig hebt**
 
 * [[Making a web page]]
 * [[Running a local server]]
-* [[Hosting on Github]]
 
-[[Resultaten!]]
+[[Resultaten]]

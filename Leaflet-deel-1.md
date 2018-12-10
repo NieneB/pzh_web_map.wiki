@@ -104,7 +104,7 @@ Voor de echte kaart heb je een baselayer nodig. Dit is je ondergrond kaart. Deze
 
 :arrow_forward: Neem het volgende script over en plaats in de `<body>` van je HTML bestand.
 
-``` js
+```js
 <script>
   //initialize the map         
   var map = L.map('map').setView([52.18, 5.5308], 12);
@@ -171,7 +171,21 @@ Kijk eens op [Leaflet provider preview](https://leaflet-extras.github.io/leaflet
 
 We gaan een marker toevoegen op de plaats van het provinciehuis met een simpele popup voor als je er op klikt.
 
+Voeg handmatig een marker toe:
 
+:arrow_forward: Zet het volgende binnen het script
 
+```js
+var pzhuis = L.marker([52.087075, 4.317155]).addTo(map);
+```
+
+:arrow_forward:  Geef de marker een popup.
+
+```js
+var popup = "Dit is het Provincie Huis! ";
+pzhuis.bindPopup(popup); 
+```
+
+:arrow_forward: je script ziet er als volgt uit. Check ook de debugger of alles klopt…  F12
 
 :arrow_right: Ga naar [[Leaflet deel 2]]
