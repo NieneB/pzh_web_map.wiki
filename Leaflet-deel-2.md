@@ -27,7 +27,7 @@ Proj4js and Proj4Leaflet:
     <script src="https://cdnjs.cloudflare.com/ajax/libs/proj4js/2.5.0/proj4.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/proj4leaflet/1.0.2/proj4leaflet.js"></script>
     <script>
-            // 
+            //...
     </script>
 </body>
 ````
@@ -51,11 +51,11 @@ Daarna moeten we aangeven dat dit de gebruikte Coordinate Reference System is di
 :arrow_forward: Geef in de opties van de kaart aan dat de CRS RDnew is. 
 
 ```js
-	 var map = L.map('map', {
-        crs: RDnew,
-        zoom: 12, //Zoom scale RD new
-        center: [52.18, 5.5308] //webmercator coördinaten
-    });
+var map = L.map('map', {
+    crs: RDnew,
+    zoom: 12, //Zoom scale RD new
+    center: [52.18, 5.5308] //webmercator coördinaten
+});
 ```
 :information_source: Let op, de zoom levels zijn die van de RD Projectie. Maar de center coordinaten staan nog steeds in Web Mercator! 
 

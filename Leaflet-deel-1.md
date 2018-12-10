@@ -8,15 +8,15 @@ In deel 1 van Leaflet gaan we de basis voor een web kaart opzetten en een standa
 
 ``` html
 <!doctype html>
-	<html>
- 		<head>
-			<meta charset="utf-8">
-    		<title>basis HTML</title>  
-    	</head>
- 		<body>
-     		<H1>voorbeeld</H1>
- 		</body>
-	</html>
+  <html>
+     <head>
+      <meta charset="utf-8">
+        <title>basis HTML</title>  
+      </head>
+     <body>
+         <H1>voorbeeld</H1>
+     </body>
+  </html>
 ```
 :arrow_forward: Sla het bestand op in `jouwWerkFolder` en noem het `index.html`.
 
