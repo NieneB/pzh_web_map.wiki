@@ -50,7 +50,9 @@ Om ons CSS bestand te gebruiken moeten we deze toevoegen aan ons HTML bestand.
 
 ``` html
 <link rel="stylesheet" href="main.css"/>
-``` Ga terug naar je index.html bestand en zet de volgende link naar je CSS bestand in de `<head>`.
+``` 
+
+Ga terug naar je index.html bestand en zet de volgende link naar je CSS bestand in de `<head>`.
 
 ``` html
 <link rel="stylesheet" href="main.css"/>
@@ -73,7 +75,7 @@ Nu gaan we echt starten met de JavaScript library Leaflet!
 
 :arrow_forward: Plak de leaflet.js bibliotheek in de `<body>`. 
 
-> * Vaak zie je dit ook in de head staan. Het is sneller als je het juist zo ver mogelijk onderaan doet. 
+> Vaak zie je dit ook in de `<head>` staan. Het is sneller als je het juist zo ver mogelijk onderaan doet. 
 
 
 Als het goed is heb je nu dit:
@@ -163,5 +165,13 @@ Oefen met verschillende tegels, coordinaten en zoom levels om een gevoel te krij
 :arrow_forward: Er zijn heel veel verschillende achtergrondkaarten beschikbaar! Vervang de code binnen `L.tileLayer (... );` om verschillende kaarten uit te proberen. 
 
 Kijk eens op [Leaflet provider preview](https://leaflet-extras.github.io/leaflet-providers/preview/)  voor de verschillende kaarten die beschikbaar zijn.
+
+
+## Het provinciehuis
+
+We gaan een marker toevoegen op de plaats van het provinciehuis met een simpele popup voor als je er op klikt.
+
+
+
 
 :arrow_right: Ga naar [[Leaflet deel 2]]

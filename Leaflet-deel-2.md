@@ -78,6 +78,19 @@ var pdokachtergrondkaart = new L.TileLayer('http://geodata.nationaalgeoregister.
 
 pdokachtergrondkaart.addTo(map);
 ```
+:arrow_forward: Ververs je web pagina en zie of de PDOK kaart wordt binnengehaald! 
 
+:arrow_forward: Pas het zoom niveau zo aan dat je weer heel Zuid-Holland ziet bij het openen van de kaart.
+
+PDOK heeft een paar achtergrond kaart stijlen:
+
+- grijs
+- kleur
+- pastel
+- water
+
+Zie het [NGR](http://www.nationaalgeoregister.nl/geonetwork/srv/dut/catalog.search#/metadata/3373be8c-8539-4763-bc22-eba23ac1898f) voor de urls. 
+
+:arrow_forward: Kijk welke kaart jij het liefst wilt geburiken en pas de url aan! 
 
 :arrow_right: Ga naar [[Leaflet deel 3]]
