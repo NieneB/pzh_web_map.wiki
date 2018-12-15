@@ -22,7 +22,6 @@ Now we have our own repository!
 - index.html
 - main.css
 - main.js
-- data.geojson
 
 ### Hosting with GitHub-Pages
 

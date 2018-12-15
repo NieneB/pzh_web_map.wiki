@@ -177,11 +177,43 @@ Voeg handmatig een marker toe:
 var pzhuis = L.marker([52.087075, 4.317155]).addTo(map);
 ```
 
+> **JS** *`var` stands for variable. Variables store data so that they can be used later on in the program.
+> Here the keyword `var` creates a new variable named `marker`. The value stored is a Leaflet marker which is immediately added to our map.*
+
+
 :arrow_forward:  Geef de marker een popup.
 
 ```js
 var popup = "Dit is het Provincie Huis! ";
 pzhuis.bindPopup(popup); 
 ```
+
+> **JS** *Did you notice a `;` at the end of every statement? The semicolon tells the computer that the statement has ended.*
+
+
+### Vector Data vs Raster data
+Our reference map consists of multiple tiles: static raster images. If you zoom or pan the map, new raster images are loaded into view. In this step, we will use native Leaflet JS functionality to draw markers, circles and polygons: vector objects. If you zoom or pan the map, these vector objects simply scale or move along. In [[Leaflet step 3]] we will even add more vector objects from a separate GeoJSON file.
+
+**Raster** data is like a picture that you would take with a digital camera: at the lowest level of abstraction, it is a list of pixels with values. When you ‘zoom in’ and look closer at raster data using an image viewer application, at some point you’ll see these discrete pixels, and it will look pixelated.
+
+![raster](img/raster_data.png)
+
+**Vector data** stores basic geometries rather than pixel data. No matter how much you ‘zoom in’ on vector data, you won’t see pixels: the data stored is composed of geometric points and lines, and only converted into an image when necessary.
+
+![vector](img/vector_data.png)
+
+
+:arrow_forward: Now place a circle on the map, use your own coordinates:
+
+``` js
+var circle = L.circle([42.359116, -71.049592], 500, {
+  color: 'red',
+  fillColor: '#f03',
+  fillOpacity: 0.5
+}).addTo(map);
+``` 
+
+> **JS** *The double slashes `//` mark a Single line comment. Any text between `//` and the end of the line will be ignored by JavaScript (will not be executed). JavaScript comments can be used to explain JavaScript code, and to make it more readable.*
+
 
 :arrow_right: Ga naar [[Leaflet deel 2]]
