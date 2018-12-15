@@ -32,7 +32,7 @@ Proj4js and Proj4Leaflet:
 </body>
 ````
 
-Nu kunnen we in ons script zelf de RD new projectie gaan definieren want deze zit niet standaard in de Leaflet bibliotheek. 
+Nu kunnen we in ons script zelf de RD new projectie gaan definiëren want deze zit niet standaard in de Leaflet bibliotheek. 
 
 :arrow_forward: Kopieer de code in het script:
 
@@ -46,7 +46,13 @@ var RDnew = new L.Proj.CRS( 'EPSG:28992','+proj=sterea +lat_0=52.15616055555555 
 );
 ````
 
-Daarna moeten we aangeven dat dit de gebruikte Coordinate Reference System is die we willen. 
+:information_source: Met `var RDnew L.Proj.CRS` maken we een nieuwe Coordinate Reference System aan. 
+
+:information_source: De string die we invullen is de officele definietie van het Rijksdriehoekstelsel.  Zie de website van [EPSG](https://epsg.io/28992)
+
+:information_source: bij `resolutions` staan de schalen per zoom level. 
+
+Daarna moeten we aangeven dat dit de gebruikte Coordinate Reference System is die we willen voor onze `map`. 
 
 :arrow_forward: Geef in de opties van de kaart aan dat de CRS RDnew is. 
 
@@ -57,7 +63,7 @@ var map = L.map('map', {
     center: [52.18, 5.5308] //webmercator coördinaten
 });
 ```
-:information_source: Let op, de zoom levels zijn die van de RD Projectie. Maar de center coordinaten staan nog steeds in Web Mercator! 
+:information_source: Let op, de zoom levels zijn die van de RD Projectie. Maar de center coördinaten staan nog steeds in Web Mercator! Leaflet regelt dit zelf. 
 
 Nu kunnen we een achtergrond kaart van PDOK gaan gebruiken! In plaats van de Open Street Map kaart pakken we een achtergrond kaart van ons eigen Kadaster. 
 
@@ -80,7 +86,7 @@ pdokachtergrondkaart.addTo(map);
 ```
 :arrow_forward: Ververs je web pagina en zie of de PDOK kaart wordt binnengehaald! 
 
-:arrow_forward: Pas het zoom niveau zo aan dat je weer heel Zuid-Holland ziet bij het openen van de kaart.
+:arrow_forward: Pas het zoom niveau zo aan dat je weer heel Zuid-Holland ziet bij het openen van de kaart. Want de zoom levels houding zich nu aan een andere schaal. 
 
 PDOK heeft een paar achtergrond kaart stijlen:
 

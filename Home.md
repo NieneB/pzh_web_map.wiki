@@ -1,19 +1,12 @@
 # Welkom bij de PZH workshop: Web Maps voor beginners! 
 
-
-The team from [Webmapper](http://webmapper.net/) developed this workshop in the context of [Maptime](http://maptime.io) to share their hands-on experience in web cartography and geographic web application development. 
-
-<p align="center"> <img align="center" src="https://raw.githubusercontent.com/wiki/NieneB/Webmapping_for_beginners/img/webmapper_logo_tekst.png" alt="webmapper"> </p>
-
-Webmapper is a cartographic development and consultancy company based in Utrecht, the Netherlands. They make geographic applications for the web with special attention for web-cartography. 
-
 ## Presentatie
 
 Bij deze workshop hoort een [presentatie](https://nieneb.github.io/pzh_web_map/). Hier worden de basis concepten uitgelegd die je nodig hebt voor deze workshop.
 
 ## Korte opzet van de workshop
 
-De meeste online kaarten worden deze dagen aangestuurd door JavaScript. In deze workshop zullen we 2 mapping libraries behandelen: Leaflet.js en de ArcGIS Javasscript. 
+De meeste online kaarten worden deze dagen aangestuurd door JavaScript. In deze workshop zullen we 2 mapping libraries behandelen: Leaflet.js en de ArcGIS JavaScript API. 
 De workshop begint van het begin. Als je nog nooit een lijn code hebt geschreven? Maak je geen zorgen! We leggen hier alles uit. 
 Hoe ziet de workshop eruit:
 
@@ -33,7 +26,7 @@ Hoe ziet de workshop eruit:
 
 ## Doel 
 
-Aan het einde van deze workshop heb je je eigen werkende web pagina met een interactieve kaart. De kaart bevat de officiële Nederlandse achtergrondkaart van PDOK én een WMS laag van GIS afdeling. Dit allemaal in de Nederlandse RijksDriekhoekstelsel projectie.  of the day with all your family and friends!
+Aan het einde van deze workshop heb je je eigen werkende web pagina met een interactieve kaart. De kaart bevat de officiële Nederlandse achtergrondkaart van PDOK én een WMS laag van GIS afdeling. Dit allemaal in de Nederlandse RijksDriekhoekstelsel projectie. 
 
 ## Wat heb je nodig?
 
@@ -51,7 +44,6 @@ Een computer met:
 ## Hoe werkt deze workshop?
 
 Volg de links. Aan het einde van elke stap is de link naar de volgende stap. De stappen kan je ook zien in de inhoudshopgave aan de rechterkant van het scherm. 
-
 
 :arrow_right: Ga naar de volgende stap. 
 
@@ -77,11 +69,11 @@ Wat achtergrond informatie, of extra uitlet, debugging en tips worden in het gri
 
 	/home/niene/Documents/MyFirstWebMap_Leaflet
 
-Het is belangrijk deze bestanden goed op te slaan indezelfde folder. We verwijzen in deze workshop naar deze foder als `jouwWerkFolder`. 
+Het is belangrijk deze bestanden goed op te slaan indezelfde folder. We verwijzen in deze workshop naar deze folder als `jouwWerkFolder`. 
 
 
 ## Klaar? 
 
 :arrow_right: Als je nog nooit met HTML en CSS gewerkt heb begin dan met **[[Making a web page ]]** 
 
-:arrow_right: Ken je wel al HTML en CSS begin dan direct met het lezen van de [[Introductie in Leaflet]]
+:arrow_right: Ken je wel al HTML en CSS begin dan direct met het lezen van de **[[Introductie in Leaflet]]**

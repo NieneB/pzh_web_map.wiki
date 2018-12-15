@@ -60,8 +60,6 @@ Ga terug naar je index.html bestand en zet de volgende link naar je CSS bestand 
 
 Nu gaan we echt starten met de JavaScript library Leaflet! 
 
-
-
 :arrow_forward: Ga naar http://leafletjs.com/download.html
 
 :arrow_forward: scroll naar beneden en kopieer de meeste recente leaflet bibliotheek release links:
@@ -156,7 +154,7 @@ Zie je een kaart? Super!
 
 ## Aanpassen
 
-Oefen met verschillende tegels, coordinaten en zoom levels om een gevoel te krijgen wat deze parameters doen. 
+Oefen met verschillende tegels, coördinaten en zoom levels om een gevoel te krijgen wat deze parameters doen. 
 
 :arrow_forward: Zorg dat je de kaart mooi op de Provincie Zuid-Holland is gecentreerd en ingezoomd. 
 
@@ -185,7 +183,5 @@ var pzhuis = L.marker([52.087075, 4.317155]).addTo(map);
 var popup = "Dit is het Provincie Huis! ";
 pzhuis.bindPopup(popup); 
 ```
-
-:arrow_forward: je script ziet er als volgt uit. Check ook de debugger of alles klopt…  F12
 
 :arrow_right: Ga naar [[Leaflet deel 2]]
