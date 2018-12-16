@@ -10,10 +10,6 @@
 1. [[Leaflet deel 2]]
 1. [[Leaflet deel 3]]
 
-2. [[Hosting op Github]]
-
-### **[[Introductie in ArcGIS JS]]**
-
 1. [[Arcgis deel 1]]
 1. [[Arcgis deel 2]]
 
