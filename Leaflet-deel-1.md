@@ -164,6 +164,28 @@ Oefen met verschillende tegels, coördinaten en zoom levels om een gevoel te kri
 
 Kijk eens op [Leaflet provider preview](https://leaflet-extras.github.io/leaflet-providers/preview/)  voor de verschillende kaarten die beschikbaar zijn.
 
+## Plug-ins
+
+Leaflet.js bevat de meest basis taken voor het maken van een Web Map. Daarom is het ook zo klein en snel. Ideaal voor kleine kaartjes en snelle toepassingen op de mobiel met weinig internet. 
+
+Een handige plugin is bijvoorbeeld de [Leaflet-hash](http://mlevans.com/leaflet-hash/) plugin. Deze laat de positie van de web kaart in de url van je web pagina zien. Zo kan je altijd terug naar waar je de kaart op hebt geopend. 
+
+Laten we deze plug-in toevoegen en gebruiken! 
+
+```html
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet-hash/0.2.1/leaflet-hash.js"></script>
+```
+:arrow_forward: Voeg de Leaflet-hash plugin toe door het als `<script>` in de html te zetten. Net onder de Leaflet library. 
+
+:arrow_forward: Binnen je eigen custom script gaan we de `hash` toevoegen aan onze `map`. Zet het onder de `map`. 
+
+```js
+// Hash in URL
+var hash = new L.Hash(map);
+```
+
+:arrow_forward: Ververs de browser! Zie je de `z/x/y` positie van de kaart in de url staan? 
+
 
 ## Het provinciehuis
 
@@ -203,17 +225,22 @@ Our reference map consists of multiple tiles: static raster images. If you zoom 
 ![vector](img/vector_data.png)
 
 
-:arrow_forward: Now place a circle on the map, use your own coordinates:
+:arrow_forward: Laten we een cirkel toevoegen aan onze kaart. 
 
 ``` js
-var circle = L.circle([42.359116, -71.049592], 500, {
-  color: 'red',
-  fillColor: '#f03',
-  fillOpacity: 0.5
+var circle = L.circle([52.087075, 4.317155], 4500, {
+    color: 'red',
+    fillColor: '#f03',
+    fillOpacity: 0.5
 }).addTo(map);
 ``` 
 
 > **JS** *The double slashes `//` mark a Single line comment. Any text between `//` and the end of the line will be ignored by JavaScript (will not be executed). JavaScript comments can be used to explain JavaScript code, and to make it more readable.*
 
+:arrow_forward: Kijk of je de kleur en de grootte van de cirkel kan aanpassen. Misschien lukt het zelfs om een pop-up op de cirkel te krijgen?
 
-:arrow_right: Ga naar [[Leaflet deel 2]]
+Zie de [Leaflet documentatie](https://leafletjs.com/reference-1.3.4.html#path) voor de mogelijkheden om een vector object te stijlen! 
+
+Werkt alles in je kaart?
+
+:arrow_right: Ga dan naar [[Leaflet deel 2]]

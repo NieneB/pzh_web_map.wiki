@@ -21,36 +21,25 @@ Maar ook veel data is te vinden op het [nationaalgeoregister.nl](http://nationaa
 
 :arrow_forward: Voeg een WMS laag toe aan je kaart. Zet de volgende code tussen de `<script>` tags, onder de `map`. 
 
+
+
 ````javascript
-var cbs_cars = L.tileLayer.wms('http://geodata.nationaalgeoregister.nl/wijkenbuurten2014/wms', {
-    layers: 'cbs_buurten_2014',
-    styles: 'wijkenbuurten_thema_buurten_gemeentewijkbuurt_gemiddeld_aantal_autos_per_huishouden',
-    format: 'image/png',
-    attribution: '<a href="http://www.cbs.nl/">Centraal Bureau voor de Statistiek</a>',
+// Add WMS layer
+var milieulaag = L.tileLayer.wms('http://geoservices.zuid-holland.nl/arcgis/services/Milieu/Milieu_WKO/MapServer/WmsServer?', {
+    'version': '1.3.0',
+    'styles': 'default',
+    'layers': 'Tweede en derde watervoerend pakket',
+    'format': 'image/png',
+    'transparent': true,
+    'srs': 'EPSG:28992',
+    'opacity': 0.8,
+    'attribution': '<a href="">Geoservices PZH</a>'
 }).addTo(map);
 ````
 
-Er is ook een plug-in die het renderen van WMS sneller maakt. 
+Op het [nationaalgeoregister.nl] kan je vinden welke geo data de provincie allemaal heeft gepubliceerd. Probeer zelf nog een extra data laag te vinden en de WMS url hiervan te achterhelen. 
 
-
-```html
-<script src="https://cdn.rawgit.com/heigeo/leaflet.wms/gh-pages/dist/leaflet.wms.js"></script>
-```
-
-2. Then to add a new layer we do the following:
-
-```javascript
-var cbs_cars = L.WMS.overlay('http://geodata.nationaalgeoregister.nl/wijkenbuurten2014/wms', {
-  'layers': 'cbs_buurten_2014',
-  'styles': 'wijkenbuurten_thema_buurten_gemeentewijkbuurt_gemiddeld_aantal_autos_per_huishouden',
-  'srs': 'EPSG:28992',
-  'format': 'image/png',
-  'transparant': true,
-  'continousworld': true
-}).addTo(map);
-```
-
-:arrow_forward: Ververs je browser en zie of de laag is toegevoegd. 
+:arrow_forward: Vind zelf een WMS laag en voeg deze toe aan je kaart. 
 
 
 De WMS protocol, vraag elke keer een plaatje op die speciaal gerenderd word voor jou. De server intrepeteert de data voor jouw gebied en past de cartografische stijl toe voordat het plaatje wordt toegestuurd.
@@ -67,125 +56,74 @@ De `getMap` hebben we hierboven al gebruikt. Hiermee vraag je de plaatjes op van
 
 Een png plaatje wat je terug krijgt bevat natuurlijk helemaal geen informatie meer over de objecten op de kaart. Het zijn gewoon gekleurde pixels geworden. Wil je toch een klik actie toevoegen aan de kaart met informatie over het object, dan zul je een `getFeatureInfo` request moeten versturen. Dan vraag je de informatie op van een gegeven locatie. 
 
+Erg handig hierbij is de `GetCapabilities` van een Web Map server op te vragen. Bijvoorbeeld:
 
-### getFeatureInfo
+https://geoservices.zuid-holland.nl/arcgis/services/Milieu/Milieu_WKO/MapServer/WmsServer?&service=WMS&request=getCapabilities
 
-```js
-// -- Display information on click --
+Hier vind je alle lagen die beschikbaar zijn in de WMS. 
 
-// Add an event handler for the map "click" event
-map.on('click', function(e) {
+:arrow_forward: Gebruik dezelfde WMS maar voeg een ander laag toe aan je kaart. 
 
-    // Build the URL for a GetFeatureInfo
-    var url = getFeatureInfoUrl(
-                    map,
-                    districtLayer,
-                    e.latlng,
-                    {
-                        'info_format': 'application/json',
-                        'propertyName': 'NAME,AREA_CODE,DESCRIPTIO'
-                    }
-                );
 
-    // Send the request and create a popup showing the response
-    reqwest({
-        url: url,
-        type: 'json',
-    }).then(function (data) {
-        var feature = data.features[0];
-        L.popup()
-        .setLatLng(e.latlng)
-        .setContent(L.Util.template("<h2>{NAME}</h2><p>{DESCRIPTIO}</p>", feature.properties))
-        .openOn(map);
-    });
 
-});
-
-/**
- * Return the WMS GetFeatureInfo URL for the passed map, layer and coordinate.
- * Specific parameters can be passed as params which will override the
- * calculated parameters of the same name.
- */
-function getFeatureInfoUrl(map, layer, latlng, params) {
-
-    var point = map.latLngToContainerPoint(latlng, map.getZoom()),
-        size = map.getSize(),
-        bounds = map.getBounds(),
-        sw = bounds.getSouthWest(),
-        ne = bounds.getNorthEast(),
-        sw = crs.projection._proj.forward([sw.lng, sw.lat]),
-        ne = crs.projection._proj.forward([ne.lng, ne.lat]);
-
-    var defaultParams = {
-        request: 'GetFeatureInfo',
-        service: 'WMS',
-        srs: layer._crs.code,
-        styles: '',
-        version: layer._wmsVersion,
-        format: layer.options.format,
-        bbox: [sw.join(','), ne.join(',')].join(','),
-        height: size.y,
-        width: size.x,
-        layers: layer.options.layers,
-        query_layers: layer.options.layers,
-        info_format: 'text/html'
-    };
-
-    params = L.Util.extend(defaultParams, params || {});
-
-    params[params.version === '1.3.0' ? 'i' : 'x'] = point.x;
-    params[params.version === '1.3.0' ? 'j' : 'y'] = point.y;
-
-    return layer._url + L.Util.getParamString(params, layer._url, true);
-
-}
-```
 
 ### WFS
 
-tot nu toe hebben we alleen platte plaatjes opgevraagd. Een andere manier of geografishce data op te vragen en ook daadwerkelijk de geografische objecten te krijgen is de [WFS](https://en.wikipedia.org/wiki/Web_Feature_Service) protocol.(Web Feature Service). Het stataard response van een WFS request is een GML formaat, een Geografisch XML formaat. Er is ook de optie om een request te laten reageren met een GeoJSON formaa. Een data formaat wat Leaflet goed begrijpt. 
+Tot nu toe hebben we alleen platte plaatjes opgevraagd. Een andere manier of geografische data op te vragen en ook daadwerkelijk de geografische objecten te krijgen is de [WFS](https://en.wikipedia.org/wiki/Web_Feature_Service) protocol.(Web Feature Service). Het stataard response van een WFS request is een GML formaat, een Geografisch XML formaat. Er is ook de optie om een request te laten reageren met een GeoJSON formaat. Een data formaat wat Leaflet goed begrijpt. 
 
 Het voordeel hiervan is dat we de stijl van de geografische objecten zelf kunnen aanpassen in de kaart applicatie! 
 
-First, add a GeoJSON layer to your map and define custom functions to add cartographic styles and map interaction:
+De provincie Zuid-Holland serveert haar data met de ESRI server. Deze serveert de WFS alleen in GML formaat. Kijk maar eens naar de `GetCapabilities` van bijvoorbeeld de Cultuurhistorie data. 
 
-````javascript
+https://geoservices.zuid-holland.nl/arcgis/services/Cultuur/Cultuurhistorie_WFS/MapServer/WFSServer?request=GetCapabilities
+
+Om GML in Leaflet te laten zien is erg lastig. 
+
+Laten we daarom kijken naar een WFS laag van het CBS die wel GeoJSON request ondersteund. 
+
+Om de data toe te voegen maken we eerst een lege GeoJSON laag aan in ons script:
+
+````js
 var geojson = L.geoJson(null,
     {
         style: getStyle
-        onEachFeature: onEachFeature
     }
 ).addTo(map);
 ````
 
-Then, you set up the WFS endpoint for the neighbourhood map of 2014 from CBS:
+Het CBS heeft veel WFS lagen beschikbaar. Wij gaan de wijk en buurt kaart gebruiken:
 
-````javascript
-var url = 'https://geodata.nationaalgeoregister.nl/wijkenbuurten2014/ows?';
+https://geodata.nationaalgeoregister.nl/wijkenbuurten2018/wfs?&request=GetCapabilities&service=WFS
+
+
+````js
+var url = 'https://geodata.nationaalgeoregister.nl/wijkenbuurten2018/wfs?';
 ````
 
-Leaflet expects objects as GeoJSON. Its coordinates have to be in WGS-84 (EPSG:4326), so make sure to state the projection explicitly. Otherwise you'll end up with coordinates in the Amersfoort New projection:
+Leaflet verwacht de data als GeoJSON. De coördinaten moeten dan in WGS-84 (EPSG:4326) staan. Zo zorg dat je ook deze projectie ook opvraagt. 
 
-````javascript
+:arrow_forward: Zet de parameters voor de WFS request:
+
+````js
 var params = 'service=WFS&version=2.0.0&request=GetFeature&outputFormat=application/json&srsName=EPSG:4326&';
 ````
 
-Then we set the name of the layer that contains the neighbourhoods and specify the attributes we would like to use for our map and we filter out just the neighbourhoods of Amsterdam:
+Daarna moeten we aangeven welke laag we willen opvragen. En we kunnen een filter toevoegen:
 
-````javascript
-params += 'typeName=wijkenbuurten2014:cbs_buurten_2014&';
-params += 'propertyName=gemeentecode,personenautos_per_huishouden,geom&';
-params += 'cql_filter=gemeentenaam \= \'Amsterdam\'';
+
+````js
+params += 'typeName=wijkenbuurten2018:cbs_buurten_2018&';
+params += 'propertyName=gemeentecode,gemeentenaam,buurtnaam,geom&';
+params += 'cql_filter=gemeentecode \= \'GM0003\'';
 ````
 
-We have defined a custom function to specify the cartographic style. We set up some basic look and feel first and vary the colour of each neighbourhood depending on the number of cars per household:
+Nu moeten we nog een eigen stijl toevoegen aan de features die we binnen krijgen. Je kan deze stijl baseren op een data attribuurt. Maar laten we ze eerst allemaal indezelfde kleur zetten.
 
-````javascript
+
+````js
 function getStyle(features) {
-    var rate = features.properties.personenautos_per_huishouden;
     return {
             color: '#fff',
-            fillColor: getColour(rate),
             weight: 0.8,
             opacity: 1,
             fillOpacity: 0.9
@@ -193,59 +131,108 @@ function getStyle(features) {
 }
 ````
 
-Need some colour inspiration? Check out [ColorBrewer](http://colorbrewer2.org/). Fortunately, the various colour ranges have been incorporated into [Chroma.js](), a tiny JavaScript library for dealing with colours!
+Nu moeten we het request nog versturen. Hiervoor gebruiken we een `XMLHttpRequest()`. Ook dit is een extra library die we aan onze HTML pagina moeten toevoegen:
+
+:arrow_forward: Zet de script in de `html`:
 
 ````html
 <script src="https://cdnjs.cloudflare.com/ajax/libs/chroma-js/1.1.1/chroma.min.js"></script>
 ````
+Let op! Dit is geen Leaflet plugin! Maar een JavaScript library die voor veel meer dingen gebruikt wordt. 
 
-Let's set the colours using the [YlOrBr](http://colorbrewer2.org/?type=sequential&scheme=YlOrBr&n=8) colour range:
+:arrow_forward: Verstuur het request in je script:
 
-````javascript
-function getColour(d) {
-    var colour,
-    colorScale = chroma
-        .scale('YlOrBr')
-        .domain([0,1.5]);
-    if (d < 0) {
-        colour = '#eee'
-    } else {
-        colour = colorScale(d).hex()
+```js
+var xhr = new XMLHttpRequest();
+    xhr.open('GET', encodeURI(url + params));
+    xhr.onload = function () {
+        if (xhr.status === 200) {
+            geojson.addData(JSON.parse(xhr.responseText));
+        } else {
+            alert('Request failed.  Returned status of ' + xhr.status);
+        }
+    };
+    xhr.send();
+```
+
+### Feature info
+
+Bij de features zit al attribuut informatie. We vragen nu de gemeentecode, gemeentenaam en buurtnaam op. Maar dit kunnen we natuurlijk uitbereiden. Laten we nu een popup toevoegen met de buurtnaam. 
+
+```js
+params += 'propertyName=gemeentecode,gemeentenaam,buurtnaam,geom&';
+```
+
+:arrow_forward: Voeg een `bindPopup` event toe aan de GeoJSON.
+
+```js
+// WFS
+var geojson = L.geoJson(null,
+    {
+        style: getStyle
     }
-    return colour;
-}
-````
-
-See the source code of the demo to find out how the cartographic style changes based on mouse interaction!
-
-
-
-
-
-### Een groot WMS plaatje
-
-
- Als heel veel mensen de online kaart gebruiken dan moet de server hetzelfde plaatje keer op keer genereren. Om de last van de server te verlagen kun je de WMS dwingen om een groot plaatje te sturen in plaats van heel veel kleine. 
-
-Leaflet vraag namelijk heel veel kleine plaatjes op, gelukkig is hier ook een plug-in voor. 
-
-[Leaflet WMS](https://github.com/heigeo/leaflet.wms) zorgt ervoor dat de WMS wordt opgevraagd volgens het WMS protocol, maar wel als groter plaatje. 
-
-:arrow_forward: Voeg de plug-in toe aan de html `<head>`
-
-````html
-<script src="https://cdn.rawgit.com/heigeo/leaflet.wms/gh-pages/leaflet.wms.js"></script>
-````
-
-For this step, we'll add a map of the number of cars per household for each neighbourhood again, but use one large image instead:
-
-````javascript
-var cbs_cars = L.WMS.overlay('http://geodata.nationaalgeoregister.nl/wijkenbuurten2014/wms', {
-    'layers': 'cbs_buurten_2014',
-    'styles': 'wijkenbuurten_thema_buurten_gemeentewijkbuurt_gemiddeld_aantal_autos_per_huishouden',
-    'format': 'image/png',
+).bindPopup(function (layer) {
+        return layer.feature.properties.buurtnaam
 }).addTo(map);
-````
+```
 
-Check which application appears to be more responsive: multiple small map images or one large map image?
+:arrow_forward: Dat is het! Ververs je browser en klik op een buurt. 
 
+Het is natuurlijk mooier als de stijl van de buurt ook veranderd als je er met je muis overheen beweegt. Dit roept uit tot actie! 
+
+We gaan een aantal functies maken. 
+
+1. Een highlight functie die de kleur naar geel veranderd.
+2. Een reset functie die de feature weer naar de normale kleur veranderd. 
+3. Een zoom naar feature functie zodat de kaart zich netjes aanpast op de geklikte buurt. 
+
+Deze 3 funties stoppen we weer allemaal in 1 functie zodat het makkelijk is toe te voegen aan de GeoJSON.
+
+```js
+// Mouse interaction
+function highlightFeature(e) {
+    var layer = e.target;
+    layer.setStyle({
+        weight: 3,
+        color: '#eee000',
+    });
+    if (!L.Browser.ie && !L.Browser.opera) {
+        layer.bringToFront();
+    }
+}
+// Function for reseting highlight
+function resetHighlight(e) {
+    geojson.resetStyle(e.target);
+}
+// Function to zoom to feature
+function zoomToFeature(e) {
+    map.fitBounds(e.target.getBounds());
+}
+function onEachFeature(feature, layer) {
+    layer.on({
+        mouseover: highlightFeature,
+        mouseout: resetHighlight,
+        click: zoomToFeature
+    });
+}
+```
+
+:arrow_forward: Voeg dit toe aan je script. 
+
+Als laatste moeten we de `onEachFeature` nog toevoegen aan de GeoJSON:
+
+```js
+ // WFS
+var geojson = L.geoJson(null,
+    {
+        style: getStyle,
+        onEachFeature: onEachFeature
+    }
+).bindPopup(function (layer) {
+        return layer.feature.properties.buurtnaam
+}).addTo(map);
+```
+
+Als je tevreden bent met je kaart publiceer het dan online! 
+
+:arrow_right: Ga naar [[Hosting on Github]]
