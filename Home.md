@@ -18,8 +18,8 @@ Hoe ziet de workshop eruit:
 5. In [[Leaflet deel 3]] voegen we custom data lagen toe (WMS) van de Provincie Zuid-Holland zelf.
 
 5. Een korte [[Introductie in ArcGIS JavaScript]].
-6. In [[ArcGIS JS deel 1]] maken we onze eerst basis achtergrond kaart in ArcGIS JS.
-7. In [[ArcGIS JS deel 2]] voegen we custom data lagen toe (WMS) van de Provincie Zuid-Holland zelf en bestaande ESRI online kaarten. 
+6. In [[ArcGIS deel 1]] maken we onze eerst basis achtergrond kaart in ArcGIS JS.
+7. In [[ArcGIS deel 2]] voegen we custom data lagen toe (WMS) van de Provincie Zuid-Holland zelf en bestaande ESRI online kaarten. 
 
 8. Uiteindelijk zetten we onze kaart online, met [[Hosting op Github]]
 

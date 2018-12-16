@@ -14,10 +14,8 @@
 
 ### **[[Introductie in ArcGIS JS]]**
 
-1. [[ArcgisJS deel 1]]
-1. [[ArcgisJS deel 2]]
-1. [[ArcgisJS deel 3]]
-
+1. [[Arcgis deel 1]]
+1. [[Arcgis deel 2]]
 
 2. [[Hosting op Github]]
 
