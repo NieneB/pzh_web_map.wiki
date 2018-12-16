@@ -175,4 +175,4 @@ Or stored in a separate file, and then referenced somewhere the HTML head:
 
 We will learn JavaScript immediately when implementing Leaflet. Because we all came here to make interactive maps!
 
-:arrow_right: **Continue to [[Leaflet Step 1]]**
+:arrow_right: **Continue to [[Leaflet Deel 1]]**
