@@ -22,12 +22,6 @@ Each zoom level has its own set of tiles. Zoom level 0 has 1 tile for the world.
 
 As you can see, map tiles are static raster images on the web. These tiles need to live somewhere on the web page. They need to know when to load and they need to react when you click or drag. Leaflet is a JavaScript library that allows us to do just that.
 
-In [[Leaflet step 1]] we will set up the basics to show a standard background map with Leaflet.
-
-In [[Leaflet step 2]] we will add markers, circles and polygons to our map.
-
-In [[Leaflet step 3]] we will add a GeoJSON file containing geo-spatial data to our map.
-
 ## Let's start!
 
 

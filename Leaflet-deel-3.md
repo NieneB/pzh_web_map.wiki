@@ -21,9 +21,7 @@ Maar ook veel data is te vinden op het [nationaalgeoregister.nl](http://nationaa
 
 :arrow_forward: Voeg een WMS laag toe aan je kaart. Zet de volgende code tussen de `<script>` tags, onder de `map`. 
 
-
-
-````javascript
+```js
 // Add WMS layer
 var milieulaag = L.tileLayer.wms('http://geoservices.zuid-holland.nl/arcgis/services/Milieu/Milieu_WKO/MapServer/WmsServer?', {
     'version': '1.3.0',
@@ -35,7 +33,7 @@ var milieulaag = L.tileLayer.wms('http://geoservices.zuid-holland.nl/arcgis/serv
     'opacity': 0.8,
     'attribution': '<a href="">Geoservices PZH</a>'
 }).addTo(map);
-````
+```
 
 Op het [nationaalgeoregister.nl] kan je vinden welke geo data de provincie allemaal heeft gepubliceerd. Probeer zelf nog een extra data laag te vinden en de WMS url hiervan te achterhelen. 
 
@@ -64,8 +62,41 @@ Hier vind je alle lagen die beschikbaar zijn in de WMS.
 
 :arrow_forward: Gebruik dezelfde WMS maar voeg een ander laag toe aan je kaart. 
 
+### Meerdere lagen
+Leaflet heeft een extra opties om de kaart te controleren aan de client side. Om meerdere lagen toe te voegen en zelf aan en uit te zetten bestaat de `control.layers`
 
+Eerst moeten we meerde lagen definieren:
 
+```js 
+ // Add multiple layers
+var pzhkaarten = {
+    cultuur: L.tileLayer.wms('https://geoservices.zuid-holland.nl/arcgis/services/Cultuur/Cultuurhistorie_Beeldbepalend_Erfgoed/MapServer/WmsServer?', {
+        'version': '1.3.0',
+        'styles': 'default',
+        'layers': 'Historische orientatiepunten.',
+        'format': 'image/png',
+        'transparent': true,
+        'srs': 'EPSG:28992',
+        'attribution': '<a href="">Geoservices PZH</a>'
+    }),
+    milieu: L.tileLayer.wms('http://geoservices.zuid-holland.nl/arcgis/services/Milieu/Milieu_WKO/MapServer/WmsServer?', {
+        'version': '1.3.0',
+        'styles': 'default',
+        'layers': 'Tweede en derde watervoerend pakket',
+        'format': 'image/png',
+        'transparent': true,
+        'srs': 'EPSG:28992',
+        'opacity': 0.8,
+        'attribution': '<a href="">Geoservices PZH</a>'
+    })
+};
+``` 
+
+Nu voegen we de `control` toe met onze Provincie Zuid-Holland kaarten:
+
+```js
+L.control.layers(pzhkaarten).addTo(map);
+```
 
 ### WFS
 
@@ -235,4 +266,4 @@ var geojson = L.geoJson(null,
 
 Als je tevreden bent met je kaart publiceer het dan online! 
 
-:arrow_right: Ga naar [[Hosting on Github]]
+:arrow_right: Ga naar [[Hosting op Github]]
