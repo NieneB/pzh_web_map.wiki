@@ -89,7 +89,20 @@ view.ui.add(legend, "bottom-right");
 
 ### aanpassen
 
-:arrow_forward: Zie of je een leuke verzameling data lagen op de kaart kan laten zien. Bijvoorbeeld alle lagen die ook beschikbaar zijn in de Warmte/koude atlas. 
+:arrow_forward: Zie of je een leuke verzameling data lagen op de kaart kan laten zien. Bijvoorbeeld alle lagen die ook beschikbaar zijn in de warmtetransitie atlas.
+
+> ###  :information_source: Als je de warmtetransitie atlas opent:
+>  https://warmtetransitieatlas.zuid-holland.nl/webappbuilder/apps/496/
+> 
+> En dan de debugger opent: 
+>
+> * Klik met de rechter muisknop in het scherm van de browser en kies : `Inspect Element`
+> * Je kan ook F12 drukken. 
+> 
+> Dan laat het tabblad **Netwerk** zien welke services er allemaal worden aangeroepen.
+> Deze urls zijn natuurlijk de WMS en WFS urls die de applicatie gebruikt. Erg handig om te achterhalen welke data er nou in zit. 
+> Je zou deze urls bijvoorbeeld kunnen gebruiken om in je eigen kaart te zetten! 
+
 
 :arrow_forward: Welke laag zet je aan als je de kaart opent? Verander de `visible: true` van de lagen. 
 
