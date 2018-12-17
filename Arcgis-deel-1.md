@@ -2,11 +2,19 @@
 
 We hebben een web kaart gemaakt met Leaflet. Maar hetzelfde kunnen we ook doen met de [ArcGIS JavaScript API](https://developers.arcgis.com/javascript/). 
 
-We beginnen met een een nieuwe folder.
+De ArcGIS JavaScript API is veel uitgebreider dan Leaflet. Maar is daarom ook zwaarder. Je zult merken dat de ArcGIS JS API uit meerdere kleinere bibliotheken bestaat, die we elke keer moeten toevoegen. 
 
-:arrow_forward: Maak een nieuwe folder aan om je ArcMap kaart in te maken. Dit moet een ander folder zijn als waar je Leaflet kaart staat. 
+Met de ArcGIS JS API kan je zowel 2D als 3D kaarten maken. Het is goed te integreren met de ESRI online omgeving en de ArcGIS server. Zo kan je direct ArcGIS online visualisaties in je ArcGIS JS kaart zetten. 
+
+Waar Leaflet gaat voor simpelheid en basis functies, bied ArcGIS JS API je veel meer functionaliteit om een complete User Experience te bouwen. Leaflet kan je ook uitbereiden met plug-ins of custom JavaScript maar ArcGIS JS heeft dit al allemaal geiintegreerd. 
+
+Gebruik ook de [Documentatie](https://developers.arcgis.com/javascript/latest/guide/index.html) van de ArcGIS JavaScript API. Hier staan veel voorbeelden en uitleg over de mogelijkheden!
 
 ## De basis
+
+We beginnen met een een nieuwe folder.Dit moet een ander folder zijn als waar je Leaflet kaart staat. 
+
+:arrow_forward: Maak een nieuwe folder aan om je ArcMap kaart in te maken. 
 
 :arrow_forward: Open je teksteditor 
 
@@ -49,7 +57,7 @@ Ga terug naar je index.html bestand en zet de volgende link naar je CSS bestand 
 <link rel="stylesheet" href="main.css"/>
 ```
 
-Nu kunnen we de ArcGIS JavaScript library gaan toevoegen! 
+Tot nu toe is de basis hetzelfde. Maar in plaats van Leaflet gaat we nu de ArcGIS JavaScript library gaan toevoegen! 
 
 ### ArcGIS JavaScript
 
@@ -116,6 +124,8 @@ require([
 
 :arrow_forward: Open de index.html bestand in je browser en zie of de kaart werkt! 
 
+ArcGIS JS werkt met een map en een view. We maken hier een 2D `mapView` maar er zijn ook mogelijkheden om een 3D view te maken. Vooral voor de 3D visualisaties zijn views belangrijk. 
+Leaflet.js kent geen view. 
 
 
 > ###  :bangbang: zie je geen kaart? 
@@ -135,3 +145,69 @@ require([
 
 ## Aanpassen
 
+:arrow_forward: Kijk of je een ander kaart van ESRI kan gebruiken voor je achtergrond kaart. 
+
+:arrow_forward: Zet het zoom level en de middelpunt coördinaten op de provincie Zuid-Holland. 
+
+
+## Provincie huis marker
+
+Bij onze Leaflet kaart hebben we een marker toegevoegd aan de kaart. Dit kunnen we in ArcGIS JS ook doen alleen zijn hier weer meer stappen nodig. Dit is omdat de ArcGIS JS API bedoelt is om veel grotere visualisaties te maken, een kleine actie is daarom wat ingewikkelder. 
+
+Meer informatie https://developers.arcgis.com/javascript/latest/sample-code/intro-graphics/index.html
+
+:arrow_forward: Maak een punt met de coordinaten van het Provincie huis
+
+```js
+//Construct a point object
+var point = {
+    type: "point",
+    longitude: 4.317155, 
+    latitude: 52.087075
+};
+```
+:arrow_forward: Geef het punt een paar attributen:
+
+```js
+    // Create an object for storing attributes related to the line
+var pointAtt = {
+    Name: "Provincie Huis"
+};
+```
+
+:arrow_forward: Maak een marker. Dit is een rode marker met een witte lijn.
+
+```js
+//Construct a SimpleMarkerSymbol object
+var markerSymbol = {
+    type: "simple-marker",
+    color: [226, 15, 5],
+    outline: {
+        color: [255, 255, 255],
+        width: 2
+    }
+};
+```
+:arrow_forward: Nu voegen we alles samen in een Graphic object. De geometry, de marker stijl en de attributen. We kunnen zelfs een pop-up template toevoegen:
+
+```js
+    //Construct a Graphic object
+var graphic = new Graphic({
+    geometry: point,
+    symbol: markerSymbol,
+    attributes: pointAtt,
+        popupTemplate: {  // autocasts as new PopupTemplate()
+        title: "{Name}"
+    }
+});
+```
+:arrow_forward: Voeg nu het `graphic` object toe aan de `view`
+
+```js
+// Add GraphicsLayer to Map object
+view.graphics.add(graphic);
+```
+
+:arrow_forward: Refresh de browser en klik eens op de marker! 
+
+:arrow_right: Ga door naar [[Arcgis deel 2]] om een WMS laag toe te voegen. 

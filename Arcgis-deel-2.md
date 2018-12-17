@@ -4,6 +4,7 @@ Om een WMS laag aan te roepen moeten we de `esri/layers/WMSLayer` library aanroe
 
 In Leaflet zit deze optie niet direct. Maar de ArcGIS JavaScript library heeft dit wel. Deze library werkt dus ook beter met de Ersi server en minder goed met de OGC standaarden. 
 
+:arrow_forward: Voeg de extra libraries toe:
 
 ```js
 require([
@@ -16,10 +17,9 @@ require([
     // All mapping stuf here
 })
 ```
+Zoals je ziet gaan we ook een `LayerList` widget en een `Legend` widget toevoegen. Dit zijn widgets op de kaart voor een beter User Experience en meer controle over de kaart voor de gebruiker. 
 
-:arrow_forward: Voeg de extra libraries toe
-
-We kunnen een WMS toevoegen met meerdere lagen:
+:arrow_forward: We voegen een WMS toe met meerdere lagen:
 
 ```js
 var cultuurPZH = new WMSLayer({
@@ -43,13 +43,19 @@ var cultuurPZH = new WMSLayer({
 });
 ```
 
-Zie of je meerdere lagen uit de WMS van de Cultuurhistorie kan toevoegen.
+:arrow_forward: Zie of je meerdere lagen uit de WMS van de Cultuurhistorie kan toevoegen. Of van een ander WMS van de provincie Zuid-Holland.
+
+:arrow_forward: Voeg de lagen toe aan je `map`
 
 ```
 map.layers.add(cultuurPZH);
 ```
 
 ### Layer widget 
+
+De Layer Widget laat alle lagen zien in een handig lijstje. Hier kan je de lagen ook aan en uit zetten. In de WMS lagen hiervoor hebben we aangegeven welke lagen wel en niet zichtbaar zijn bij het openen van de kaart. `visible: true`
+
+:arrow_forward: Voeg de Layer widget toe aan het script:
 
 ```js
 // LAYER LIST WIDGET
@@ -62,8 +68,10 @@ view.ui.add(layerlist, {
 });
 ```
 
-
 ### Legend widget
+De WMS lagen bezitten ook een legenda. In de WMS lagen hiervoor hebben we ook de url naar de Legenda van de laag aangegeven. De Legend widget weet hier zelf gebruik van te maken en laat de legenda van de active lagen zien.
+
+:arrow_forward: Voeg de lengenda widget toe aan je script:
 
 ```js
 // LEGEND WIDGET
@@ -77,3 +85,12 @@ var legend = new Legend({
 // Adds widget below other elements bottom right corner of the view
 view.ui.add(legend, "bottom-right");
 ```
+
+### aanpassen
+
+:arrow_forward: Zie of je een leuke verzameling data lagen op de kaart kan laten zien. Bijvoorbeeld alle lagen die ook beschikbaar zijn in de Warmte/koude atlas. 
+
+
+Als je tevreden bent met je kaart publiceer het dan online! 
+
+:arrow_right: Ga naar [[Hosting op Github]]

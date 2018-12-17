@@ -1,23 +1,31 @@
-In [[Leaflet deel 3]] gaan we WMS en WFS services van de GIS afdeling toevoegen. 
+In [[Leaflet deel 3]] gaan we WMS en WFS laag toevoegen. 
 
 De tegel basemaps die we hiervoor hebben toegevoegd zijn een efficiënt manier om raster achtergrond kaarten te maken. Een andere manier is om de client een bounding box te laten verzenden en deze te laten genereren op de server en als kant en klaar plaatje terug te sturen. Dit noemen we een [WMS](https://nl.wikipedia.org/wiki/Web_Map_Service) (Web Map Service). Elke keer als de kaart verschoven word (zoomen of pannen) dan word er een nieuw plaatje opgevraagd en versuurd. Dit is altijd een trade off tussen render snelheid, server opslag ruimte en andere prestatie factoren van je applicatie, server en client.
 
-Open Geospatial Consortium (OGC) 
+Het Open Geospatial Consortium (OGC) is een internationaal non-profit organisatie die de standaarden zoals WMS en WFS beheerd. 
 
-Bij PDOK en het CBS hebben verschillende WMS en WFS services beschikbaar. 
+Bij PDOK en het CBS hebben verschillende WMS en WFS services beschikbaar die voldoen aan de OGC standaarden. 
 
-Overzicht beschikbare data van Provincie Zuid-Holland;
+De Provincie Zuid-Holland maakt gebruik van de ESRI diensten. Deze voldoen minimaal aan de OGC standaarden omdat ESRI zijn eigen standaarden heeft. 
 
-https://geoservices.zuid-holland.nl/arcgis/rest/services/
-
-CBS wijken en buurten op PDOK 
-
-https://www.pdok.nl/introductie?articleid=1953085
-
-Maar ook veel data is te vinden op het [nationaalgeoregister.nl](http://nationaalgeoregister.nl/geonetwork/srv/dut/catalog.search#/home)
-
+Heel veel geo data in Nederland kan je vinden op het [nationaalgeoregister.nl](http://nationaalgeoregister.nl/geonetwork/srv/dut/catalog.search#/home). 
 
 ### Een WMS laag toevoegen
+
+De WMS protocol, vraag elke keer een plaatje op die speciaal gerenderd word voor jou. De server intrepeteert de data voor jouw gebied en past de cartografische stijl toe voordat het plaatje wordt toegestuurd.
+
+Een WMS kent 3 verschillende requests:
+
+1. GetCapabilities
+2. GetMap
+3. GetFeatureInfo
+
+Met een `GetCapabilites` request kan je alle eigen schappen van de Web Map Service bekijken. Welke data lagen er zijn, welke coordinaat systemen er worden onderstuend etc. 
+
+De `getMap` hebben we hierboven al gebruikt. Hiermee vraag je de plaatjes op van de kaart binnen de opgegeven bounding box. Leaflet zorgt ervoor dat er elke keer de juiste request worden opgestuurd met de benodigde bounding box.
+
+Een png plaatje wat je terug krijgt bevat natuurlijk helemaal geen informatie meer over de objecten op de kaart. Het zijn gewoon gekleurde pixels geworden. Wil je toch een klik actie toevoegen aan de kaart met informatie over het object, dan zul je een `getFeatureInfo` request moeten versturen. Dan vraag je de informatie op van een gegeven locatie. 
+
 
 :arrow_forward: Voeg een WMS laag toe aan je kaart. Zet de volgende code tussen de `<script>` tags, onder de `map`. 
 
@@ -37,22 +45,10 @@ var milieulaag = L.tileLayer.wms('http://geoservices.zuid-holland.nl/arcgis/serv
 
 Op het [nationaalgeoregister.nl] kan je vinden welke geo data de provincie allemaal heeft gepubliceerd. Probeer zelf nog een extra data laag te vinden en de WMS url hiervan te achterhelen. 
 
+Je kan ook kijken in het overzicht van de ArcGIS server: https://geoservices.zuid-holland.nl/arcgis/rest/services/
+Of zoeken in jullie eigen geoportals. 
+
 :arrow_forward: Vind zelf een WMS laag en voeg deze toe aan je kaart. 
-
-
-De WMS protocol, vraag elke keer een plaatje op die speciaal gerenderd word voor jou. De server intrepeteert de data voor jouw gebied en past de cartografische stijl toe voordat het plaatje wordt toegestuurd.
-
-Een WMS kent 3 verschillende requests:
-
-1. GetCapabilities
-2. GetMap
-3. GetFeatureInfo
-
-Met een `GetCapabilites` request kan je alle eigen schappen van de Web Map Service bekijken. Welke data lagen er zijn, welke coordinaat systemen er worden onderstuend etc. 
-
-De `getMap` hebben we hierboven al gebruikt. Hiermee vraag je de plaatjes op van de kaart binnen de opgegeven bounding box. Leaflet zorgt ervoor dat er elke keer de juiste request worden opgestuurd met de benodigde bounding box.
-
-Een png plaatje wat je terug krijgt bevat natuurlijk helemaal geen informatie meer over de objecten op de kaart. Het zijn gewoon gekleurde pixels geworden. Wil je toch een klik actie toevoegen aan de kaart met informatie over het object, dan zul je een `getFeatureInfo` request moeten versturen. Dan vraag je de informatie op van een gegeven locatie. 
 
 Erg handig hierbij is de `GetCapabilities` van een Web Map server op te vragen. Bijvoorbeeld:
 
@@ -112,7 +108,15 @@ Om GML in Leaflet te laten zien is erg lastig.
 
 Laten we daarom kijken naar een WFS laag van het CBS die wel GeoJSON request ondersteund. 
 
-Om de data toe te voegen maken we eerst een lege GeoJSON laag aan in ons script:
+kijk maar eens naar de WFS getCapabilities van de wijk en buurt kaart:
+
+https://geodata.nationaalgeoregister.nl/wijkenbuurten2018/wfs?&request=GetCapabilities&service=WFS
+
+Hier zie je wel de JSON optie beschikbaar.
+
+:arrow_forward: Laten we een WFS geoJSON van de buurten gaan toevoegen.
+
+:arrow_forward: Om de data toe te voegen maken we eerst een lege GeoJSON laag aan in ons script:
 
 ````js
 var geojson = L.geoJson(null,
@@ -122,10 +126,7 @@ var geojson = L.geoJson(null,
 ).addTo(map);
 ````
 
-Het CBS heeft veel WFS lagen beschikbaar. Wij gaan de wijk en buurt kaart gebruiken:
-
-https://geodata.nationaalgeoregister.nl/wijkenbuurten2018/wfs?&request=GetCapabilities&service=WFS
-
+:arrow_forward: Zet de url van de WFS in het script.
 
 ````js
 var url = 'https://geodata.nationaalgeoregister.nl/wijkenbuurten2018/wfs?';
@@ -139,8 +140,9 @@ Leaflet verwacht de data als GeoJSON. De coördinaten moeten dan in WGS-84 (EPSG
 var params = 'service=WFS&version=2.0.0&request=GetFeature&outputFormat=application/json&srsName=EPSG:4326&';
 ````
 
-Daarna moeten we aangeven welke laag we willen opvragen. En we kunnen een filter toevoegen:
+Daarna moeten we aangeven welke laag we willen opvragen. En we kunnen een filter toevoegen.
 
+:arrow_forward: Zet nog meer parameters voor het request
 
 ````js
 params += 'typeName=wijkenbuurten2018:cbs_buurten_2018&';
@@ -148,8 +150,10 @@ params += 'propertyName=gemeentecode,gemeentenaam,buurtnaam,geom&';
 params += 'cql_filter=gemeentecode \= \'GM0003\'';
 ````
 
-Nu moeten we nog een eigen stijl toevoegen aan de features die we binnen krijgen. Je kan deze stijl baseren op een data attribuurt. Maar laten we ze eerst allemaal indezelfde kleur zetten.
+Nu moeten we nog een eigen stijl toevoegen aan de features die we binnen krijgen. Je kan deze stijl baseren op een data attribuut. Maar laten we ze eerst allemaal indezelfde kleur zetten.
 
+
+:arrow_forward: Zet de stijl in het script
 
 ````js
 function getStyle(features) {
@@ -186,9 +190,11 @@ var xhr = new XMLHttpRequest();
     xhr.send();
 ```
 
+Als het goed is zie je nu de buurten van de gemeente Den Haag over de kaart heen getekend! 
+
 ### Feature info
 
-Bij de features zit al attribuut informatie. We vragen nu de gemeentecode, gemeentenaam en buurtnaam op. Maar dit kunnen we natuurlijk uitbereiden. Laten we nu een popup toevoegen met de buurtnaam. 
+Bij de features zit al attribuut informatie. We vragen in onze parameters de gemeentecode, gemeentenaam en buurtnaam op. Maar dit kunnen we natuurlijk uitbereiden. Laten we nu een popup toevoegen met de buurtnaam. 
 
 ```js
 params += 'propertyName=gemeentecode,gemeentenaam,buurtnaam,geom&';
@@ -217,7 +223,7 @@ We gaan een aantal functies maken.
 2. Een reset functie die de feature weer naar de normale kleur veranderd. 
 3. Een zoom naar feature functie zodat de kaart zich netjes aanpast op de geklikte buurt. 
 
-Deze 3 funties stoppen we weer allemaal in 1 functie zodat het makkelijk is toe te voegen aan de GeoJSON.
+Uiteindelijk stoppen we deze 3 funties weer allemaal in 1 functie zodat het makkelijk is toe te voegen aan de GeoJSON.
 
 ```js
 // Mouse interaction
@@ -248,9 +254,11 @@ function onEachFeature(feature, layer) {
 }
 ```
 
-:arrow_forward: Voeg dit toe aan je script. 
+:arrow_forward: Voeg deze 4 functies toe aan je script. 
 
 Als laatste moeten we de `onEachFeature` nog toevoegen aan de GeoJSON:
+
+:arrow_forward: Zet de `onEachFeature` functie in de GeoJSON opties:
 
 ```js
  // WFS
