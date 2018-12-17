@@ -136,12 +136,6 @@ Leaflet.js kent geen view.
 > 
 > De debugger laat de inhoud van de web pagina zien. Maar ook logs en errors! 
 > Ga naar het tab blad, `Web Console` om te zien of er een error is die je een handig kan zijn om je web site de debuggen. 
-> 
-> Krijg je:
-> 
-> `ReferenceError: L is not defined`
-> 
-> Herstructureer je bestand! Zet de `leaflet.js script` boven je eigen script!
 
 ## Aanpassen
 

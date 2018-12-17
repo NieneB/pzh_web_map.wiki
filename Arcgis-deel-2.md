@@ -1,8 +1,8 @@
 # Meerdere WMS lagen toevoegen
 
-Om een WMS laag aan te roepen moeten we de `esri/layers/WMSLayer` library aanroepen. We gaan meteen meerdere lagen toegen met een mooi lijstjes paneel en de WMS legenda. 
+Om een WMS laag aan te roepen moeten we de `esri/layers/WMSLayer` library aanroepen. We gaan meteen meerdere lagen toegen met de layer widget en de WMS legenda. 
 
-In Leaflet zit deze optie niet direct. Maar de ArcGIS JavaScript library heeft dit wel. Deze library werkt dus ook beter met de Ersi server en minder goed met de OGC standaarden. 
+In Leaflet zit deze optie niet direct en zul je hiervoor een plug-in moeten zoeken of het zelf moeten schrijven. Maar de ArcGIS JavaScript library heeft dit wel. Deze library werkt dus ook beter met de Ersi server en minder goed met de OGC standaarden. 
 
 :arrow_forward: Voeg de extra libraries toe:
 
@@ -17,7 +17,7 @@ require([
     // All mapping stuf here
 })
 ```
-Zoals je ziet gaan we ook een `LayerList` widget en een `Legend` widget toevoegen. Dit zijn widgets op de kaart voor een beter User Experience en meer controle over de kaart voor de gebruiker. 
+Zoals je ziet gaan we ook een `LayerList` widget en een `Legend` widget toevoegen. Dit zijn widgets op de kaart voor een betere User Experience en meer controle over de kaart voor de gebruiker. 
 
 :arrow_forward: We voegen een WMS toe met meerdere lagen:
 
@@ -29,7 +29,6 @@ var cultuurPZH = new WMSLayer({
         {
             title: "Historische orientatiepunten.",
             name: "Historische orientatiepunten.",
-            featureInfoUrl: "http://geo.zuid-holland.nl/data/chs/tekst/BBE/Beeldbepalend%20Erfgoed%20obve.html",
             legendUrl: "https://geoservices.zuid-holland.nl/arcgis/services/Cultuur/Cultuurhistorie_Beeldbepalend_Erfgoed/MapServer/WmsServer?request=GetLegendGraphic%26version=1.3.0%26format=image/png%26layer=Historische orientatiepunten." // url to the legend
         },
         {
@@ -44,6 +43,8 @@ var cultuurPZH = new WMSLayer({
 ```
 
 :arrow_forward: Zie of je meerdere lagen uit de WMS van de Cultuurhistorie kan toevoegen. Of van een ander WMS van de provincie Zuid-Holland.
+
+:information_source: De `legendUrl` is de url naar een plaatje van de legenda. De ArcGIS Server maakt deze plaatjes zelf op basis van de gegeven stijl. Let op dat je ook deze url mee neemt. Je kan deze vinden in het `GetCapabilities` request van de WMS!
 
 :arrow_forward: Voeg de lagen toe aan je `map`
 
@@ -90,6 +91,7 @@ view.ui.add(legend, "bottom-right");
 
 :arrow_forward: Zie of je een leuke verzameling data lagen op de kaart kan laten zien. Bijvoorbeeld alle lagen die ook beschikbaar zijn in de Warmte/koude atlas. 
 
+:arrow_forward: Welke laag zet je aan als je de kaart opent? Verander de `visible: true` van de lagen. 
 
 Als je tevreden bent met je kaart publiceer het dan online! 
 
