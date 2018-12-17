@@ -19,5 +19,6 @@
 
 * [[Making a web page]]
 * [[Running a local server]]
+* [[cors headers]]
 
 [[Resultaten]]
