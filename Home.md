@@ -10,15 +10,14 @@ De meeste online kaarten worden deze dagen aangestuurd door JavaScript. In deze 
 De workshop begint van het begin. Als je nog nooit een lijn code hebt geschreven? Maak je geen zorgen! We leggen hier alles uit. 
 Hoe ziet de workshop eruit:
 
-1. Een korte [[Introductie in Leaflet]].
-2. Als je nog nooit gewerkt hebt met HTML en CSS, helpt de [[Making a web page]] tutorial je op weg. 
+1. Als je nog nooit gewerkt hebt met HTML en CSS, helpt de [[Making a web page]] tutorial je op weg. 
 
 3. In [[Leaflet deel 1]] maken we onze eerst basis achtergrond kaart in Leaflet.
 4. In [[Leaflet deel 2]] zetten we onze kaart om naar de Nederlandse standaard projectie RD new.
 5. In [[Leaflet deel 3]] voegen we custom data lagen toe (WMS) van de Provincie Zuid-Holland zelf.
 
 6. In [[ArcGIS deel 1]] maken we onze eerst basis achtergrond kaart in ArcGIS JS.
-7. In [[ArcGIS deel 2]] voegen we custom data lagen toe (WMS) van de Provincie Zuid-Holland zelf en bestaande ESRI online kaarten. 
+7. In [[ArcGIS deel 2]] voegen we custom data lagen toe (WMS) van de Provincie Zuid-Holland	. 
 
 8. Uiteindelijk zetten we onze kaart online, met [[Hosting op Github]]
 
@@ -74,4 +73,4 @@ Het is belangrijk deze bestanden goed op te slaan indezelfde folder. We verwijze
 
 :arrow_right: Als je nog nooit met HTML en CSS gewerkt heb begin dan met **[[Making a web page ]]** 
 
-:arrow_right: Ken je wel al HTML en CSS begin dan direct met het lezen van de **[[Introductie in Leaflet]]**
+:arrow_right: Ken je wel al HTML en CSS begin dan direct met  **[[Leaflet deel 1]]**

@@ -1,3 +1,15 @@
+## Leaflet.js
+
+Leaflet is een open-source JavaScript library om interactieve kaarten mee te maken. Het is lichtgewicht, simpel en flexibel, en waarschijnlijk een van de meest populaire open-source mapping libraries van het moment. 
+Leaflet is ontwikkeld door Vladimir Agafonkin (momenteel bij MapBox)en andere contributers. 
+
+![Leaflet-logo](img/leaflet-logo.png)
+
+Leaflet maakt "Slippy" maps met raster tegel basis lagen, gebruikers interactie zoals pannen en zoomen, en feature lagen die je zelf aanlevert. Het zorgt voor de meest basis taken als muis klik interacties en data omzetten naar kaart lagen, het is makkelijk uittebereiden met versichillende plug-ins.  
+
+> ### JavaScript Library 
+> Including a JavaScript library in your code is like copying and pasting someone else's code into yours. You have access to everything in that library. In our case, it's a bunch of cool tools to make web maps and give them familiar functionality.
+
 In deel 1 van Leaflet gaan we de basis voor een web kaart opzetten en een standaard achtergrond kaart toevoegen. 
 
 ## De basis

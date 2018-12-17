@@ -4,8 +4,6 @@
 
 ## **Workshop**
 
-### **[[Introductie in Leaflet]]**
-
 1. [[Leaflet deel 1]]
 1. [[Leaflet deel 2]]
 1. [[Leaflet deel 3]]
